@@ -1,7 +1,7 @@
 import {features,ageOptions} from '../src/survey-data';
 async function save(request:Request,env:any){
- const json=(value:unknown,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'no-store','Access-Control-Allow-Origin':'https://questexwebteam.github.io','Vary':'Origin'}});
- const origin=request.headers.get('origin');if(origin&&origin!=='https://questexwebteam.github.io')return json({error:'Invalid origin'},403);
+ const json=(value:unknown,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'no-store','Access-Control-Allow-Origin':'https://aimeee-hq.github.io','Vary':'Origin'}});
+ const origin=request.headers.get('origin');if(origin&&origin!=='https://aimeee-hq.github.io')return json({error:'Invalid origin'},403);
  if(!request.headers.get('content-type')?.includes('application/json'))return json({error:'Expected JSON'},415);
  try{
   const body=await request.text();if(body.length>12000)return json({error:'Too large'},413);
@@ -15,7 +15,7 @@ async function save(request:Request,env:any){
 
 export default {async fetch(request:Request,env:any){
  if(new URL(request.url).pathname!=='/api/responses')return new Response('Not found',{status:404});
- if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':'https://questexwebteam.github.io','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'86400','Vary':'Origin'}});
+ if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':'https://aimeee-hq.github.io','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'86400','Vary':'Origin'}});
  if(request.method!=='POST')return new Response('Method not allowed',{status:405});
  return save(request,env);
 }};

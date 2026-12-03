@@ -1,6 +1,6 @@
 # Aimeee 媽媽功能心願單
 
-Public mobile survey: https://questexwebteam.github.io/aimeee-feature-wishlist/
+Public mobile survey: https://aimeee-hq.github.io/aimeee-module-survey/
 
 This site runs on GitHub Pages. Submissions are stored privately in a separate Cloudflare D1 database through a Cloudflare Worker. No ChatGPT account, domain, hosting, API or assets are required. The survey includes 16 features, a maximum of five favourites, optional feedback and local draft recovery.
 
