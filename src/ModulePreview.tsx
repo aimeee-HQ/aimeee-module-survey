@@ -22,5 +22,5 @@ export default function ModulePreview({type}:{type:string}){
  health:{title:'照顧一家人的健康',body:<><Pills items={['孩子','媽媽','其他家人']}/><Row icon="＋" title="健康相關紀錄" sub="資料集中，方便查找"/><Row icon="◷" title="下次預約" sub="日期、地點與提醒"/><div className="pv-answer selected">帶齊資料，安心準備下一次預約</div></>,caption:'記錄與提醒，集中一處管理'},
  rewards:{title:'小小進步，值得鼓勵',body:<><div className="pv-reward"><span>✦</span><b>今天，又完成一小步</b><small>每次嘗試，都值得被看見</small></div><div className="pv-stamps"><span>✓</span><span>✓</span><span>✦</span><span>·</span><span>·</span></div><div className="pv-link">我的任務與獎賞</div></>,caption:'讓努力被看見，累積成長的動力'}
  };const s=screens[type];
- return <div className={'module-preview preview-'+type} aria-hidden="true"><div className="pv-appbar"><span className="pv-brand">aimeee</span><span>功能概念</span><span>•••</span></div><div className="pv-screen"><h5>{s.title}</h5>{s.body}</div><div className="pv-caption">{s.caption}</div></div>
+ return <div className={'module-preview preview-'+type} aria-hidden="true"><div className="pv-appbar"><span className="pv-brand"><img src="./brand/aimeee-logo.svg" alt=""/></span><span>功能概念</span><span>•••</span></div><div className="pv-screen"><h5>{s.title}</h5>{s.body}</div><div className="pv-caption">{s.caption}</div></div>
 }
