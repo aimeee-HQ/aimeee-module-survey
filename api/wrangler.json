@@ -1,0 +1,13 @@
+{
+  "name": "aimeee-feature-wishlist-api",
+  "main": "worker.ts",
+  "compatibility_date": "2026-05-15",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aimeee-feature-wishlist",
+      "database_id": "1e554053-a6d2-4b54-a462-54eda1955359"
+    }
+  ]
+}
