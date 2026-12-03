@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS admin_login_limits (id TEXT PRIMARY KEY, bucket INTEGER NOT NULL, attempts INTEGER NOT NULL);
