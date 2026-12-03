@@ -1,0 +1,24 @@
+.rating-survey { max-width: 54rem; margin: auto; padding: 1.25rem; }
+.rating-survey .brand img { width: 9rem; height: auto; }
+.rating-survey .rating-related { margin-top: 2rem; padding: 1rem 0; border-top: 1px solid #ddcdd1; display: block; text-align: left; }
+.rating-survey h1 { margin: 1.5rem 0 .5rem; }
+.rating-survey h2 { scroll-margin-top: 1rem; }
+.rating-survey progress { width: min(100%, 28rem); accent-color: #983d54; }
+.rating-survey .rating-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.rating-survey .rating-card { padding: 1rem; border: 1px solid #ddcdd1; border-radius: 1rem; background: #fff; }
+.rating-card h3 { margin: 0 0 .5rem; }
+.rating-survey .module-preview { display: block; margin-block: 1rem; }
+.rating-survey fieldset { min-inline-size: 0; border: 0; padding: 0; margin-block: 1rem; }
+.rating-survey legend { font-weight: 700; }
+.rating-stars { display: flex; gap: .15rem; }
+.rating-stars label { position: relative; cursor: pointer; }
+.rating-stars input, .rating-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.rating-stars label > span:first-of-type { display: grid; place-items: center; min-width: 44px; min-height: 44px; font-size: 1.85rem; color: #983d54; }
+.rating-stars input:focus-visible + span { outline: 2px solid currentColor; border-radius: .25rem; }
+.rating-scale { margin: .25rem 0 0; }
+.rating-ages { display: flex; flex-wrap: wrap; gap: 1rem; }
+.rating-feedback { display: block; }
+.rating-feedback textarea { display: block; width: 100%; min-height: 7rem; margin-top: .5rem; }
+.rating-actions { display: flex; justify-content: flex-end; gap: .75rem; margin-block: 1.5rem; }
+.rating-actions button { min-height: 44px; padding: .65rem 1.2rem; border-radius: .6rem; border: 1px solid #983d54; background: #fff; color: #742a3d; font: inherit; cursor: pointer; }
+.rating-actions button:last-child { background: #983d54; color: #fff; }
