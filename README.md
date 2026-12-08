@@ -2,7 +2,7 @@
 
 Public mobile survey: https://aimeee-hq.github.io/aimeee-module-survey/
 
-This site runs on GitHub Pages. Submissions are stored privately in a separate Cloudflare D1 database through a Cloudflare Worker. No ChatGPT account, domain, hosting, API or assets are required. The review branch includes 16 illustrated features, optional 0–10 heart ratings for each feature, optional feedback, local draft recovery and a public aggregate leaderboard. The live site remains on its previous survey until approval and deployment.
+This site runs on GitHub Pages. Submissions are stored privately in a separate Cloudflare D1 database through a Cloudflare Worker. No ChatGPT account, domain, hosting, API or assets are required. The survey includes 16 illustrated features, optional 0–10 heart ratings for each feature, optional feedback, local draft recovery and a public aggregate leaderboard.
 
 ## Build
 
@@ -38,8 +38,14 @@ The new survey supports optional scores from 0 to 10 for every module. Ten fille
 
 After approval, deployment order is: back up the existing database, apply `api/ratings-migration.sql` once to the existing database, deploy the updated Worker, then rebuild `docs/` and open the frontend PR. Do not rerun `api/schema.sql` against the existing database. The migration adds an empty JSON ratings column and retains all old answers. Fresh installations use the updated schema directly and skip the migration. Legacy POST clients remain supported. The authenticated admin view and CSV export include new ratings while keeping legacy selection rankings separate. None of these production steps have been performed for the preview.
 
-Validation: Node.js 22.16+ with `node --test tests/ratings.test.mjs` exercises migration/legacy compatibility, full-module scoring, invalid input rejection, retry idempotency, aggregate privacy, admin/CSV compatibility and ranking failures using an in-memory SQLite database.
+Validation: Node.js 22.16+ with `node --test tests/ratings.test.mjs tests/draft.test.mjs` exercises migration/legacy compatibility, full-module scoring, invalid input rejection, retry idempotency, aggregate privacy, admin/CSV compatibility and ranking failures using an in-memory SQLite database.
 
 ## Compact sequential flow
 
 Only one module is mounted at a time. Choosing a heart score or explicit zero displays the chosen value briefly, then advances; the last module opens optional feedback and score review. Previous/skip navigation and review edits preserve scores. Review edits return to feedback. Ratings and module position are saved locally; feedback and public rankings have separate hash routes. The compact layout replaces the long hero, grid and sticky selection bar. All ten hearts remain on one row.
+
+## Welcome and answer protection
+
+The default entry opens a brief branded welcome screen using the official website background and 3D cat. Visitors start or resume the questionnaire with one button. Modules begin with family activities, competitions and school search. The survey rates proposed features; no quiz or task must be completed.
+
+Existing scores cannot be cleared by the no-fit option: it is available only with zero rated modules and never deletes ratings. Draft restoration preserves valid scores even if a stale no-fit flag is present. Draft module IDs keep the same question open after reordering, including migration of older index-based drafts.
