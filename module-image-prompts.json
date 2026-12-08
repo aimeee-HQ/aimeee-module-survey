@@ -1,0 +1,69 @@
+{
+  "generator": "Built-in image_gen",
+  "prompts": [
+    {
+      "id": "talent",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A mother and child choosing colorful picture cards at a table; small imaginative stars and different hobby objects suggest exploring interests and personality."
+    },
+    {
+      "id": "tasks",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A mother and child sorting a toy, an apple and a small coin jar at a table as a simple everyday learning activity."
+    },
+    {
+      "id": "video",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A mother watching an approachable expert speaking on a tablet, with a clear play symbol and small book and lightbulb nearby."
+    },
+    {
+      "id": "courses",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A mother and child comparing two hobby opportunities side by side: painting with brushes and a simple science experiment, with a small clock and coin symbols."
+    },
+    {
+      "id": "schools",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A mother comparing two welcoming school buildings on a simple neighborhood map, with a magnifying glass and small heart bookmark."
+    },
+    {
+      "id": "school",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A child practicing telling a story from three picture cards with a mother listening, an open workbook and small progress steps."
+    },
+    {
+      "id": "contest",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A child proudly presenting their drawing on a small exhibition easel, a modest trophy and registration envelope nearby, mother cheering."
+    },
+    {
+      "id": "assistant",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A mother speaking to a friendly abstract AI helper on her phone, with an organized checklist and small calendar floating beside it. AI helper is a simple glowing speech bubble, no robot."
+    },
+    {
+      "id": "calendar",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A mother turning a school notice into a large family calendar with colored event blocks, a camera scan outline and a reminder bell."
+    },
+    {
+      "id": "activities",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A mother and child enjoying a nearby green park with a picnic basket and magnifying glass, gentle walking path and sunshine."
+    },
+    {
+      "id": "travel",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A family planning a trip around a tabletop map, small suitcase, airplane, hotel and admission ticket arranged as a clear journey."
+    },
+    {
+      "id": "expo",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A mother and child following a simple exhibition route between colorful booths and a workshop table, holding a small checklist."
+    },
+    {
+      "id": "baby",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A mother caring for an awake baby in her arms beside a feeding bottle, a moon sleep symbol and simple growth chart. Safe calm nursery."
+    },
+    {
+      "id": "budget",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A mother organizing education spending into three coin jars represented by a book, art brush and outing ticket, a simple circular budget chart."
+    },
+    {
+      "id": "health",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A mother organizing family health folders and a calendar appointment reminder, a small medical cross and three family profile circles. No diagnosis or treatment."
+    },
+    {
+      "id": "rewards",
+      "prompt": "Use case: illustration-story. Asset: one landscape 3:2 website module illustration for Hong Kong parents. Warm editorial illustration, clean rounded shapes, lightly textured matte paper, expressive East Asian family, sophisticated restrained pastel coral, peach, lavender and sage on warm ivory. Clear instantly understandable single activity, large subjects, uncluttered composition readable at mobile card size. No text, no letters, no numbers, no logos, no watermark. Keep all important objects within central 85% of canvas. Consistent approachable flat illustration, no photorealism, no fake app screenshot. Scene: A child placing a star sticker onto a small progress chart after tidying toys, mother offering a high five, a few glowing stars."
+    }
+  ]
+}

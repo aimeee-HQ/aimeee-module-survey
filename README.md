@@ -2,7 +2,7 @@
 
 Public mobile survey: https://aimeee-hq.github.io/aimeee-module-survey/
 
-This site runs on GitHub Pages. Submissions are stored privately in a separate Cloudflare D1 database through a Cloudflare Worker. No ChatGPT account, domain, hosting, API or assets are required. The survey includes 16 features, a maximum of five favourites, optional feedback and local draft recovery.
+This site runs on GitHub Pages. Submissions are stored privately in a separate Cloudflare D1 database through a Cloudflare Worker. No ChatGPT account, domain, hosting, API or assets are required. The review branch includes 16 illustrated features, optional 0–10 heart ratings for each feature, optional feedback, local draft recovery and a public aggregate leaderboard. The live site remains on its previous survey until approval and deployment.
 
 ## Build
 
@@ -12,12 +12,34 @@ Run `npm ci`, set `SURVEY_API_URL=https://aimeee-feature-wishlist-api.agnes-iff.
 
 The Worker source is `api/worker.ts` and its configuration is `api/wrangler.json`. Authenticate with Cloudflare and run `npx wrangler deploy --config api/wrangler.json`. The existing database is already initialized; do not rerun schema creation against it. For a fresh installation, create a separate D1 database, update its ID in the configuration and execute `api/schema.sql` once.
 
-The endpoint accepts POST requests only; it does not expose saved answers. It validates feature IDs, selection limits, field lengths, overlap, and UUIDs. Retried response IDs are idempotent. CORS permits the GitHub Pages origin. For exporting responses, use the authenticated Cloudflare D1 dashboard or Wrangler; never commit exports to this public repository.
+The response endpoint accepts POST requests only. The rankings endpoint exposes aggregate v3 scores only, never individual saved answers. The API validates feature IDs, score ranges, field lengths and UUIDs; legacy submissions retain their selection-limit and overlap checks. Retried response IDs are idempotent. CORS permits the GitHub Pages origin. For exporting responses, use the authenticated Cloudflare D1 dashboard or Wrangler; never commit exports to this public repository.
 
 Brand artwork belongs to Aimeee. Feature cards are simplified concept illustrations rather than production app screenshots.
 
 ## Admin results
 
-Open https://aimeee-feature-wishlist-api.agnes-iff.workers.dev/admin and use the separately supplied administrator password. Results include module rankings, individual replies, and all-response CSV export. Design-preview selections are not submitted and will not appear here. Existing responses from the earlier ChatGPT-hosted site are not migrated into this independent database.
+Open https://aimeee-feature-wishlist-api.agnes-iff.workers.dev/admin and use the separately supplied administrator password. Results include module rankings, individual replies, and all-response CSV export. Design-preview scores are not submitted and will not appear here. Existing responses from the earlier ChatGPT-hosted site are not migrated into this independent database.
 
 Admin authentication is stored in the Cloudflare ADMIN_AUTH secret (salted password digest and random session-signing key), never in this repository. Sessions expire after eight hours. Login attempts are limited to ten per IP per fifteen-minute window. Apply api/admin-schema.sql once when installing on a new database. Rotating the secret invalidates existing sessions. Keep downloaded CSV files private.
+
+## AI illustration review branch
+
+Branch: `aimeee-module-illustrations`, based on `main`. Each of the 16 survey modules has a dedicated AI-generated illustration in `public/modules/`; the exact generation prompts are in `module-image-prompts.json`. Images use a consistent warm editorial style and are optimized as 768 × 512 WebP files.
+
+Run `npm ci`, then `SURVEY_PREVIEW=1 npm run build` and `python3 -m http.server 4173 --directory preview --bind 127.0.0.1`. Open http://localhost:4173. This local preview uses a separate browser draft and never submits answers. It writes to ignored `preview/`, leaving `docs/` for the approved production build.
+
+After preview approval, use the existing production build command above and open a pull request. Merging to `main` publishes `docs/`; do not merge before approval. The illustration assets are preserved in the ten-heart rating update described below.
+
+## Ten-heart ratings and public rankings (review only)
+
+The new survey supports optional scores from 0 to 10 for every module. Ten filled hearts means very useful; 0 is an explicit “not needed” score; unrated modules do not affect averages. There is no five-module limit. Preview rankings are clearly marked sample data and never read or write the production database. Production rankings use only submitted v3 ratings and show averages and rating counts, not individual feedback or demographics. Counts represent submitted responses, not authenticated unique people.
+
+`GET /api/rankings` returns only `{ modules: [{ id, average, count }] }`; an unrated module has `average: null, count: 0`. The client orders by average descending, then rating count descending. Exact ties share a rank.
+
+After approval, deployment order is: back up the existing database, apply `api/ratings-migration.sql` once to the existing database, deploy the updated Worker, then rebuild `docs/` and open the frontend PR. Do not rerun `api/schema.sql` against the existing database. The migration adds an empty JSON ratings column and retains all old answers. Fresh installations use the updated schema directly and skip the migration. Legacy POST clients remain supported. The authenticated admin view and CSV export include new ratings while keeping legacy selection rankings separate. None of these production steps have been performed for the preview.
+
+Validation: Node.js 22.16+ with `node --test tests/ratings.test.mjs` exercises migration/legacy compatibility, full-module scoring, invalid input rejection, retry idempotency, aggregate privacy, admin/CSV compatibility and ranking failures using an in-memory SQLite database.
+
+## Compact sequential flow
+
+Only one module is mounted at a time. Choosing a heart score or explicit zero displays the chosen value briefly, then advances; the last module opens optional feedback and score review. Previous/skip navigation and review edits preserve scores. Review edits return to feedback. Ratings and module position are saved locally; feedback and public rankings have separate hash routes. The compact layout replaces the long hero, grid and sticky selection bar. All ten hearts remain on one row.
