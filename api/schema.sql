@@ -8,5 +8,6 @@ CREATE TABLE `survey_responses` (
 	`missing` text NOT NULL,
 	`reason` text NOT NULL,
 	`none` text NOT NULL,
-	`version` text NOT NULL
+	`version` text NOT NULL,
+	`ratings` text NOT NULL DEFAULT '{}'
 );
