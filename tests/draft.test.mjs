@@ -30,3 +30,15 @@ test('draft normalization rejects invalid scores without discarding valid feedba
  const d=restoreSurveyDraft({ratings:{activities:7,talent:11,school:-1,tasks:'8',video:2.5,unknown:10},ages:['6–11 歲','6–11 歲','invalid'],missing:'still here'});
  assert.deepEqual(d.ratings,{activities:7});assert.deepEqual(d.ages,['6–11 歲']);assert.equal(d.missing,'still here');
 });
+
+test('module comments survive draft recovery alongside old zero scores and cannot be cleared by a stale no-fit flag',()=>{
+ const d=restoreSurveyDraft({ratings:{talent:0},moduleComments:{activities:'落雨想要室內選擇',contest:'報名提示'},none:true,moduleId:'contest'});
+ assert.deepEqual(d.moduleComments,{activities:'落雨想要室內選擇',contest:'報名提示'});assert.deepEqual(d.ratings,{talent:0});assert.equal(d.none,false);assert.equal(features[d.index].id,'contest');
+ assert.equal(restoreSurveyDraft({moduleComments:{activities:'留言'},none:true}).none,false);
+});
+test('draft comments are bounded text tied to known modules; old drafts default to an empty map',()=>{
+ const d=restoreSurveyDraft({moduleComments:{activities:'媽'.repeat(600),contest:42,schools:'   ',unknown:'discard'}});
+ assert.deepEqual(d.moduleComments,{activities:'媽'.repeat(500)});
+ assert.deepEqual(restoreSurveyDraft({ratings:{talent:8}}).moduleComments,{});
+ assert.deepEqual(restoreSurveyDraft({moduleComments:[]}).moduleComments,{});
+});
