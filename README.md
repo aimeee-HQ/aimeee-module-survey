@@ -2,7 +2,7 @@
 
 Public mobile survey: https://aimeee-hq.github.io/aimeee-module-survey/
 
-This site runs on GitHub Pages. Submissions are stored privately in a separate Cloudflare D1 database through a Cloudflare Worker. No ChatGPT account, domain, hosting, API or assets are required. The survey includes 16 illustrated features, optional 0–10 heart ratings for each feature, optional feedback, local draft recovery and a public aggregate leaderboard.
+This site runs on GitHub Pages. Submissions are stored privately in a separate Cloudflare D1 database through a Cloudflare Worker. No ChatGPT account, domain, hosting, API or assets are required. The survey includes 16 illustrated features, optional 1–10 heart ratings and comments for each feature, optional feedback, local draft recovery and a public aggregate leaderboard.
 
 ## Build
 
@@ -32,7 +32,7 @@ After preview approval, use the existing production build command above and open
 
 ## Ten-heart ratings and public rankings (review only)
 
-The new survey supports optional scores from 0 to 10 for every module. Ten filled hearts means very useful; 0 is an explicit “not needed” score; unrated modules do not affect averages. There is no five-module limit. Preview rankings are clearly marked sample data and never read or write the production database. Production rankings use only submitted v3 ratings and show averages and rating counts, not individual feedback or demographics. Counts represent submitted responses, not authenticated unique people.
+The survey displays optional scores from 1 to 10 for every module. Ten filled hearts means very useful. Historical explicit 0 scores remain intact and continue to count in averages; unrated modules do not affect averages. There is no five-module limit. Preview rankings are clearly marked sample data and never read or write the production database. Production rankings use only submitted v3 ratings and show averages and rating counts, not individual feedback or demographics. Counts represent submitted responses, not authenticated unique people.
 
 `GET /api/rankings` returns only `{ modules: [{ id, average, count }] }`; an unrated module has `average: null, count: 0`. The client orders by average descending, then rating count descending. Exact ties share a rank.
 
@@ -42,10 +42,16 @@ Validation: Node.js 22.16+ with `node --test tests/ratings.test.mjs tests/draft.
 
 ## Compact sequential flow
 
-Only one module is mounted at a time. Choosing a heart score or explicit zero displays the chosen value briefly, then advances; the last module opens optional feedback and score review. Previous/skip navigation and review edits preserve scores. Review edits return to feedback. Ratings and module position are saved locally; feedback and public rankings have separate hash routes. The compact layout replaces the long hero, grid and sticky selection bar. All ten hearts remain on one row.
+Only one module is mounted at a time. Choosing a heart score stays on the module so the visitor can add an optional comment, then choose Next. The last module opens optional feedback and score review. Previous/next navigation and review edits preserve both scores and comments. Completing a review edit returns to feedback. Ratings, comments and module position are saved locally; feedback and public rankings have separate hash routes. The compact layout replaces the long hero, grid and sticky selection bar. All ten hearts remain on one row.
 
 ## Welcome and answer protection
 
 The default entry opens a brief branded welcome screen using the official website background and 3D cat. Visitors start or resume the questionnaire with one button. Modules begin with family activities, competitions and school search. The survey rates proposed features; no quiz or task must be completed.
 
 Existing scores cannot be cleared by the no-fit option: it is available only with zero rated modules and never deletes ratings. Draft restoration preserves valid scores even if a stale no-fit flag is present. Draft module IDs keep the same question open after reordering, including migration of older index-based drafts.
+
+## Per-module comments
+
+Each module has an optional 500-character comment field in place of the explicit zero-score option. Visitors may submit comments without ratings; comment-only modules do not affect leaderboard averages. Comments are stored by stable module ID, restored with drafts, and shown only in the authenticated admin reply view and CSV export. Older v2/v3 clients without comments remain supported.
+
+The production comments migration was applied on 2026-12-09 after a private backup. Do not rerun `api/module-comments-migration.sql` on the existing database. The additive migration preserves every existing response and rating. Fresh installations use `api/schema.sql` and skip this migration. Deploy the Worker before publishing frontend builds that submit comments; retain the existing secrets.
