@@ -55,3 +55,9 @@ Existing scores cannot be cleared by the no-fit option: it is available only wit
 Each module has an optional 500-character comment field in place of the explicit zero-score option. Visitors may submit comments without ratings; comment-only modules do not affect leaderboard averages. Comments are stored by stable module ID, restored with drafts, and shown only in the authenticated admin reply view and CSV export. Older v2/v3 clients without comments remain supported.
 
 The production comments migration was applied on 2026-12-09 after a private backup. Do not rerun `api/module-comments-migration.sql` on the existing database. The additive migration preserves every existing response and rating. Fresh installations use `api/schema.sql` and skip this migration. Deploy the Worker before publishing frontend builds that submit comments; retain the existing secrets.
+
+## Family survey copy and artwork
+
+The survey imports the 16 proposed titles, complete descriptions and embedded illustrations from the supplied `Family_Survey_精簡版.pdf`. The page-to-module mapping and source checksum are recorded in `module-content-source.json`. The original generation prompts in `module-image-prompts.json` describe the earlier artwork. PDF images retain their original dimensions and are converted to WebP for the website.
+
+Descriptions initially show up to three lines, with an expand/collapse control when the text is longer. The full wording remains available. Stable module IDs, order, heart ratings, comments and draft recovery are unchanged; no database migration is required. Module image URLs include an artwork version so returning visitors receive the new illustrations. Rebuild `docs/` after approved updates; preview builds remain separate.

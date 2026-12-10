@@ -1,0 +1,120 @@
+{
+  "source": "Family_Survey_精簡版.pdf",
+  "sourceSha256": "ae3b711121b95972cc832b6717aec73803be15887f746dae87eed34d79bb6fdb",
+  "imported": "2026-12-10",
+  "note": "Titles, complete descriptions and embedded illustrations from the supplied PDF. PDF text glyphs normalized to standard Chinese; obvious extraction errors repaired. Original image dimensions preserved and converted to WebP. Stable module IDs and order are unchanged.",
+  "modules": [
+    {
+      "id": "activities",
+      "page": 1,
+      "image": "public/modules/activities.webp",
+      "width": 438,
+      "height": 216
+    },
+    {
+      "id": "contest",
+      "page": 2,
+      "image": "public/modules/contest.webp",
+      "width": 437,
+      "height": 216
+    },
+    {
+      "id": "schools",
+      "page": 3,
+      "image": "public/modules/schools.webp",
+      "width": 437,
+      "height": 216
+    },
+    {
+      "id": "talent",
+      "page": 4,
+      "image": "public/modules/talent.webp",
+      "width": 438,
+      "height": 216
+    },
+    {
+      "id": "tasks",
+      "page": 5,
+      "image": "public/modules/tasks.webp",
+      "width": 438,
+      "height": 216
+    },
+    {
+      "id": "video",
+      "page": 6,
+      "image": "public/modules/video.webp",
+      "width": 437,
+      "height": 216
+    },
+    {
+      "id": "courses",
+      "page": 7,
+      "image": "public/modules/courses.webp",
+      "width": 437,
+      "height": 216
+    },
+    {
+      "id": "school",
+      "page": 8,
+      "image": "public/modules/school.webp",
+      "width": 438,
+      "height": 216
+    },
+    {
+      "id": "assistant",
+      "page": 9,
+      "image": "public/modules/assistant.webp",
+      "width": 438,
+      "height": 215
+    },
+    {
+      "id": "calendar",
+      "page": 10,
+      "image": "public/modules/calendar.webp",
+      "width": 437,
+      "height": 215
+    },
+    {
+      "id": "travel",
+      "page": 11,
+      "image": "public/modules/travel.webp",
+      "width": 437,
+      "height": 215
+    },
+    {
+      "id": "expo",
+      "page": 12,
+      "image": "public/modules/expo.webp",
+      "width": 438,
+      "height": 215
+    },
+    {
+      "id": "baby",
+      "page": 13,
+      "image": "public/modules/baby.webp",
+      "width": 438,
+      "height": 216
+    },
+    {
+      "id": "budget",
+      "page": 14,
+      "image": "public/modules/budget.webp",
+      "width": 437,
+      "height": 216
+    },
+    {
+      "id": "health",
+      "page": 15,
+      "image": "public/modules/health.webp",
+      "width": 437,
+      "height": 216
+    },
+    {
+      "id": "rewards",
+      "page": 16,
+      "image": "public/modules/rewards.webp",
+      "width": 438,
+      "height": 216
+    }
+  ]
+}
