@@ -1,18 +1,21 @@
 export const ageOptions=['準備迎接寶寶','0–2 歲','3–5 歲','6–11 歲','12–18 歲','18 歲以上'];
 export const features=[
-{id:'activities',group:'日常安排',label:'一起去玩',title:'假日親子好去處',description:'按家庭需要，搵適合一家人嘅親子活動。',tone:'sage'},
-{id:'contest',group:'孩子成長',label:'發掘機會',title:'比賽搜尋與報名',description:'搵適合孩子嘅比賽，整理報名安排。',tone:'blue'},
-{id:'schools',group:'孩子成長',label:'學校模組',title:'學校搜尋與選校導航',description:'按地區、校網及辦學特色搵學校，比較選擇，掌握報名日期。',tone:'peach'},
-{id:'talent',group:'孩子成長',label:'了解孩子',title:'了解孩子嘅性格與興趣',description:'設想有個簡單小測驗，幫你了解孩子嘅性格、興趣同特點。你會想用呢個功能嗎？',tone:'peach'},
-{id:'tasks',group:'孩子成長',label:'每天學一點',title:'每日親子學習小任務',description:'例如同孩子分辨「需要」同「想要」、練習表達，每日用一個生活小任務學新嘢。',tone:'lavender'},
-{id:'video',group:'孩子成長',label:'多元專業內容',title:'專家知識與分享',description:'醫學、生活常識、演講、理財等專家影片與文章，按興趣慢慢睇。',tone:'rose'},
-{id:'courses',group:'孩子成長',label:'比較選擇',title:'興趣班與機構比較',description:'課程資料放埋一齊，方便比較時間、地點與費用。',tone:'sage'},
-{id:'school',group:'孩子成長',label:'升學模組',title:'升學練習與學習進度',description:'面試練習、語文與常識題庫，配合升學日程及進度記錄。',tone:'sand'},
-{id:'assistant',group:'日常安排',label:'專屬 AI 顧問團',title:'媽媽 AI 私人助理',description:'教育、理財、健康與心靈等 AI 顧問，幫你整理疑問同日常安排。',tone:'lavender'},
-{id:'calendar',group:'日常安排',label:'AI 家庭行事曆',title:'全家行程，一眼睇晒',description:'掃描通告或用語音建立行程，整合全家活動、報名同提醒。',tone:'peach'},
-{id:'travel',group:'日常安排',label:'旅行模組',title:'旅行規劃與預訂',description:'由個人化行程，到機票、酒店與景點門票，一起安排。',tone:'blue'},
-{id:'expo',group:'日常安排',label:'逛展更順心',title:'展覽參觀小幫手',description:'整理展覽資訊，安排想睇嘅攤位與活動。',tone:'sand'},
-{id:'baby',group:'家庭照顧',label:'懷孕與育兒',title:'孕期到育兒小幫手',description:'由孕週資訊、照顧知識，到餵奶、睡眠、成長記錄與提醒。',tone:'rose'},
-{id:'budget',group:'家庭照顧',label:'為未來打算',title:'家庭教育預算',description:'整理教育開支，規劃家庭資源分配。',tone:'sand'},
-{id:'health',group:'家庭照顧',label:'一家人的照顧',title:'家庭健康管理',description:'集中整理家庭健康相關資料與安排。',tone:'sage'},
-{id:'rewards',group:'家庭照顧',label:'看得見的進步',title:'成長獎賞',description:'完成任務累積獎賞，睇到自己嘅進步。',tone:'lavender'}];
+{id:'activities',group:'日常安排',label:'一起去玩',title:"全港親子活動一站式搜尋",description:"唔使再逐個 Facebook Group、IG 同 Google 搵活動！呢個功能可以睇到今日、週末至未來三個月可以參加同報名嘅活動，按年齡、地區、日期、預算同興趣篩選，運動、音樂、藝術、戶外探索、親子工作坊同節日活動都搵到曬！",tone:'sage'},
+{id:'contest',group:'孩子成長',label:'發掘機會',title:"一站式搵比賽，唔再錯過報名日期",description:"想為小朋友升學 CV 加啲亮點？一站式搵晒繪畫、朗誦、音樂、運動同 STEM 比賽，按年齡、類型、地區同日期搜尋，集中睇參賽資格、報名費、截止日期同報名方法。呢個功能仲可以儲低心儀比賽、設定截止提醒、報名後保存 QR Code、比賽相同證書。",tone:'blue'},
+{id:'schools',group:'孩子成長',label:'學校模組',title:"全港學校搜尋與選校比較",description:"由幼稚園到中學，按地區、校網、學校類型、辦學理念同教學特色搵學校。集中比較學費、課程、交通、開放日同報名日期，儲低心儀學校，方便安排 Open Day 參觀同選校。",tone:'peach'},
+{id:'talent',group:'孩子成長',label:'了解孩子',title:"多元測試，發掘孩子天賦與潛能",description:"透過多元測試同天賦探索報告，了解小朋友嘅性格、興趣、學習能力同強項，探索適合佢嘅學習同成長方向。家長亦可以了解小朋友嘅溝通模式，探索點樣同佢相處同發掘潛能。",tone:'peach'},
+{id:'tasks',group:'孩子成長',label:'每天學一點',title:"每日親子小任務，邊玩邊學仲有獎賞",description:"唔使特登準備教材，每日可以按小朋友年齡揀一個親子小任務，喺生活中學新嘢，例如分辨需要同想要、買嘢找錢、執玩具、表達感受同有禮貌咁溝通。記低小朋友嘅完成進度，完成任務仲可以賺取獨家 Token（獎賞積分），換免費課程同活動。",tone:'lavender'},
+{id:'video',group:'孩子成長',label:'多元專業內容',title:"育兒、健康、理財等專家知識一站睇晒",description:"想學教小朋友、照顧全家健康、管理家庭開支，或者提升溝通同表達能力，但唔知去邊搵資料？呢個功能集合唔同範疇專家嘅短片同文章，可以按興趣搵資料，儲低有用內容。等車、食晏或者小朋友瞓咗覺，都可以抽時間學新嘢。",tone:'rose'},
+{id:'courses',group:'孩子成長',label:'比較選擇',title:"搵興趣班、睇家長評價，揀啱小朋友嘅課程",description:"想幫小朋友報興趣班，但唔知邊間機構口碑好、又啱自己小朋友？呢個功能可以搵音樂、畫畫、游水、跳舞、語言同 STEM 課程，按年齡、地區、上堂時間、價錢同興趣篩選。仲可以睇曬課程特色同試堂安排，揀啱小朋友嘅課程。",tone:'sage'},
+{id:'school',group:'孩子成長',label:'升學模組',title:"升學流程、報名日期同學校開放日一站掌握",description:"小朋友就嚟升學，但唔知第一步做咩、幾時開始準備，又怕錯過心儀學校嘅報名截止日期？呢個功能整理各升學階段嘅流程同時間表，集中睇各間學校嘅報名日期、升學講座、開放日同面試安排。重要日子可以一鍵加入行事曆同設定提醒。仲有升學專家文章，了解選校同報名要注意啲咩，以及面試、語文同常識練習，幫小朋友逐步準備。",tone:'sand'},
+{id:'assistant',group:'日常安排',label:'專屬 AI 顧問團',title:"熟識你同每個小朋友嘅專屬 AI 助理",description:"育兒、教育、健康、理財同日常生活問題，都可以問 AI 助理。媽媽同每個小朋友都有獨立檔案同對話紀錄，問大仔嘅事，唔怕撈亂阿女嘅資料。AI 根據各人性格、背景同以往對話，畀更貼合需要嘅建議，建議啱用，仲可以一鍵將活動、安排同待辦事項加入行事曆。",tone:'lavender'},
+{id:'calendar',group:'日常安排',label:'AI 家庭行事曆',title:"一家人共用 AI 行事曆，重要日子唔會漏",description:"學校通告、興趣班、比賽、覆診同家庭活動成日記唔晒？影低通告或用語音講低安排，AI 就可以整理日期、時間同待辦事項，加入家庭行事曆。邀請爸爸、長老、工人姐姐同其他照顧者睇相關行程、設定提醒，方便夾時間，唔怕撞期或漏睇通告。",tone:'peach'},
+{id:'travel',group:'日常安排',label:'旅行模組',title:"AI 幫全家計劃旅行，由行程到訂飛一手包辦",description:"一家大細去旅行，唔想花幾個鐘逐個網站搵資料？話畀 AI 知人數、目的地、日數、預算同喜好，就可以安排貼近當地生活、兼顧一家人需要嘅深度遊行程。AI 仲會搵埋機票、酒店、景點門票、交通同餐廳預訂選擇。確認行程同預訂資料後，呢個功能可以幫你預訂，電子門票同 QR Code 集中儲喺電子錢包，到埗直接拎出嚟用。",tone:'blue'},
+{id:'expo',group:'日常安排',label:'逛展更順心',title:"行展覽搵攤位、優惠券一站式 SAVE 低",description:"去書展、教育展、BB 展或親子博覽，最怕錯過想睇嘅攤位同優惠！出發前用呢個功能睇展覽日期、場地、攤位位置、講座同工作坊，儲低想去嘅攤位同活動，安排路線。仲可以一鍵 Save 低各攤位優惠券，到現場直接用，唔使周圍搵。",tone:'sand'},
+{id:'baby',group:'家庭照顧',label:'懷孕與育兒',title:"由懷孕到 BB 出世，成長紀錄一手掌握",description:"按懷孕週數睇相關資訊同照顧貼士，記低產檢日期。BB 出世後，可以記低飲奶、瞓覺、換片、身高體重等成長資料，設定日常提醒。爸爸、家人同其他照顧者可按權限睇紀錄，方便交接照顧安排，唔使靠個腦記晒。",tone:'rose'},
+{id:'budget',group:'家庭照顧',label:'為未來打算',title:"小朋友教育要用幾多錢？幫全家做好理財規劃",description:"學費、補習、興趣班、比賽同教材，每個小朋友每月用幾多錢？呢個功能幫你分類記錄教育開支，睇清楚家庭預算。如果想畀小朋友讀直資學校、國際學校，甚至海外升學，仲可以比較學費同相關開支，估算未來所需費用。配合家庭收入、現有開支同儲蓄目標，計劃每月要儲幾多、屋企負唔負擔得起，提早做好理財規劃。",tone:'sand'},
+{id:'health',group:'家庭照顧',label:'一家人的照顧',title:"全家健康紀錄、覆診同食藥提醒一站整理",description:"一家人嘅覆診、打針、檢查同健康紀錄成日記唔晒？呢個功能可以分開儲低唔同家庭成員嘅健康資料，需要時即刻搵得返。仲可以設定覆診、檢查同食藥提醒，按權限同家人或照顧者分享安排。",tone:'sage'},
+{id:'rewards',group:'家庭照顧',label:'看得見的進步',title:"完成成長小目標，賺獎賞換免費課程同活動",description:"想鼓勵小朋友每日睇書、執玩具、做家務同養成好習慣？家長可以同小朋友一齊訂立小目標，完成任務後記低進度，賺取獨家 Token（獎賞積分），換免費課程同活動。等小朋友睇到自己進步，學識為目標努力，而唔係同人比較。",tone:'lavender'}];
+
+// Refresh cached illustrations when the approved artwork set changes.
+export const moduleImageUrl=(id:string)=>'./modules/'+id+'.webp?v=family-20261210';
