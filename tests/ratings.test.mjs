@@ -43,7 +43,7 @@ test('all 16 modules can be rated, scores 0 and 10 work, retries are idempotent'
 test('average includes explicit zero, excludes missing scores, and returns only aggregates',async t=>{
  const {env}=fixture(t);await post(env,payload({talent:10,tasks:8}));await post(env,payload({talent:0}));
  const response=await get(env);assert.equal(response.headers.get('Access-Control-Allow-Origin'),'https://aimeee-hq.github.io');
- const body=await response.json();assert.deepEqual(Object.keys(body),['modules']);
+ const body=await response.json();assert.deepEqual(Object.keys(body).sort(),['modules','totalResponses']);assert.equal(body.totalResponses,2);
  for(const r of body.modules)assert.deepEqual(Object.keys(r).sort(),['average','count','id']);
  assert.deepEqual(body.modules.find(x=>x.id==='talent'),{id:'talent',average:5,count:2});
  assert.deepEqual(body.modules.find(x=>x.id==='tasks'),{id:'tasks',average:8,count:1});
@@ -116,4 +116,18 @@ test('comments migration preserves legacy and heart-rating responses byte for by
   const after=db.prepare('SELECT * FROM survey_responses ORDER BY id').all().map(r=>{assert.equal(r.module_comments,'{}');const copy={...r};delete copy.module_comments;return copy});
   assert.deepEqual(after,before);
  }finally{db.close()}
+});
+
+test('response total counts submitted surveys across formats, partial ratings, comments and no-fit answers once',async t=>{
+ const {env}=fixture(t);
+ const total=async()=>{const response=await get(env);assert.equal(response.headers.get('Cache-Control'),'no-store');return (await response.json()).totalResponses};
+ assert.equal(await total(),0);
+ const legacy={responseId:id(),selected:['activities'],unneeded:[],ages:[],priority:'',missing:'',reason:'',none:false};
+ assert.equal((await post(env,legacy)).status,200);assert.equal(await total(),1);
+ const partial=payload({talent:8});
+ assert.equal((await post(env,partial)).status,200);assert.equal((await post(env,partial)).status,200);assert.equal(await total(),2);
+ assert.equal((await post(env,payload({},{moduleComments:{activities:'希望有室內選擇'}}))).status,200);assert.equal(await total(),3);
+ assert.equal((await post(env,payload({},{none:true}))).status,200);assert.equal(await total(),4);
+ assert.equal((await post(env,payload({talent:11}))).status,400);assert.equal(await total(),4);
+ const rankings=await (await get(env)).json();assert.equal(Math.max(...rankings.modules.map(row=>row.count)),1);
 });

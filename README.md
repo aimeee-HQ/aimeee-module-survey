@@ -34,7 +34,7 @@ After preview approval, use the existing production build command above and open
 
 The survey displays optional scores from 1 to 10 for every module. Ten filled hearts means very useful. Historical explicit 0 scores remain intact and continue to count in averages; unrated modules do not affect averages. There is no five-module limit. Preview rankings are clearly marked sample data and never read or write the production database. Production rankings use only submitted v3 ratings and show averages and rating counts, not individual feedback or demographics. Counts represent submitted responses, not authenticated unique people.
 
-`GET /api/rankings` returns only `{ modules: [{ id, average, count }] }`; an unrated module has `average: null, count: 0`. The client orders by average descending, then rating count descending. Exact ties share a rank.
+`GET /api/rankings` returns only `{ modules: [{ id, average, count }], totalResponses }`; an unrated module has `average: null, count: 0`. The client orders by average descending, then rating count descending. Exact ties share a rank.
 
 After approval, deployment order is: back up the existing database, apply `api/ratings-migration.sql` once to the existing database, deploy the updated Worker, then rebuild `docs/` and open the frontend PR. Do not rerun `api/schema.sql` against the existing database. The migration adds an empty JSON ratings column and retains all old answers. Fresh installations use the updated schema directly and skip the migration. Legacy POST clients remain supported. The authenticated admin view and CSV export include new ratings while keeping legacy selection rankings separate. None of these production steps have been performed for the preview.
 
@@ -61,3 +61,7 @@ The production comments migration was applied on 2026-12-09 after a private back
 The survey imports the 16 proposed titles, complete descriptions and embedded illustrations from the supplied `Family_Survey_精簡版.pdf`. The page-to-module mapping and source checksum are recorded in `module-content-source.json`. The original generation prompts in `module-image-prompts.json` describe the earlier artwork. PDF images retain their original dimensions and are converted to WebP for the website.
 
 Descriptions initially show up to three lines, with an expand/collapse control when the text is longer. The full wording remains available. Stable module IDs, order, heart ratings, comments and draft recovery are unchanged; no database migration is required. Module image URLs include an artwork version so returning visitors receive the new illustrations. Rebuild `docs/` after approved updates; preview builds remain separate.
+
+## Small response total on rankings
+
+The ranking header shows only the total number of successfully stored survey responses, without a visible label. The API counts all stored submissions, including legacy, partial-rating, comment-only and no-fit answers; repeated response IDs remain idempotent. This is a response count rather than a count of authenticated unique people. Previews use the sample total 38 alongside the existing sample rankings. Only the aggregate total is public; individual replies remain private. No database migration is needed.

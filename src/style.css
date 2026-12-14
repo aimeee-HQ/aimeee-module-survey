@@ -42,3 +42,5 @@ body{font-family:'Noto Sans TC','PingFang HK','Microsoft JhengHei',sans-serif}.s
 
 /* Keep the full PDF copy available without lengthening every mobile step. */
 .compact-survey .module-description{margin:0 0 10px}.module-description p{font-size:13px;line-height:1.7;margin:0;overflow-wrap:anywhere}.module-description .description-clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.module-description button{display:block;border:0;background:transparent;padding:4px 0;min-height:32px;font:inherit;font-size:12px;color:#80538e;text-decoration:underline;text-underline-offset:3px}.module-description button:focus-visible{outline:2px solid #9c68b6;outline-offset:2px;border-radius:3px}
+
+.ranking-total{flex-shrink:0;font-size:12px;font-weight:400;font-variant-numeric:tabular-nums;line-height:1.5;color:#817087;white-space:nowrap}
