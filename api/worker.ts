@@ -31,10 +31,11 @@ async function save(request:Request,env:any){
 export async function rankings(env:any){
  const headers={'Cache-Control':'no-store','Access-Control-Allow-Origin':'https://aimeee-hq.github.io','Vary':'Origin'};
  try{
+  const summary=await env.DB.prepare('SELECT COUNT(*) AS total FROM survey_responses').first();
   const {results}=await env.DB.prepare("SELECT j.key AS id,AVG(j.value) AS average,COUNT(*) AS count FROM survey_responses,json_each(survey_responses.ratings) j WHERE version='3' AND j.type='integer' AND j.value BETWEEN 0 AND 10 GROUP BY j.key").all();
   // Explicit allowlist: never return response IDs, timestamps, demographics or free text.
   const modules=features.map(f=>{const r=results.find((row:any)=>row.id===f.id);return {id:f.id,average:r?Number(r.average):null,count:r?Number(r.count):0}});
-  return Response.json({modules},{headers});
+  return Response.json({modules,totalResponses:Number(summary.total)},{headers});
  }catch{return Response.json({error:'Could not load rankings'},{status:503,headers})}
 }
 
